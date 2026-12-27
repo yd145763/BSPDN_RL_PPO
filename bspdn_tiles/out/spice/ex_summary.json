@@ -1,0 +1,22 @@
+{
+ "cell_min_V_mV": 699.9937799223582,
+ "tile": "P2.52_r50",
+ "tile_cells": 3920,
+ "tile_worst_flat_mV": 0.38187634730990627,
+ "tile_worst_hier_mV": 0.38187634730990627,
+ "instances": 350,
+ "subckts": 20,
+ "R": 19123,
+ "C": 10500,
+ "I": 3920,
+ "branches": 6,
+ "nodes": 18872,
+ "chip_counts": {
+  "R": 65302,
+  "C": 38990,
+  "I": 11200,
+  "branches": 18,
+  "nodes": 63798
+ },
+ "chip_min_vdd_node_V": 0.69989851031
+}

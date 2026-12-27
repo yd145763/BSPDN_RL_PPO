@@ -1,0 +1,182 @@
+# =====================================================================================================================
+# bspdn_tiles: every input and every assumption of the template / IR-drop pipeline lives in this file.
+# Units: um for lengths, ohm, F, H, W, V, s unless the key says otherwise.
+# Keys marked [PDK] are overwritten by values read from the GT2N PDK when it is found (set pdk.use_pdk = false to keep
+# the numbers written here). Keys marked [ASSUMPTION] are engineering guesses: change them to your process.
+# =====================================================================================================================
+
+[domain]
+size_um        = 1000.0      # core (domain) edge length, square. Snapped up/down to a valid value when grid.snap = true
+n_tiles        = 10          # n x n tiles -> tile edge = size_um / n_tiles
+
+[grid]
+snap           = true        # true: snap tile size, nTSV pitches, global-grid and bump pitch to the placement grid
+                              # false: raise an error if they are not exact multiples (see config.check_grid)
+
+[pdk]
+use_pdk        = true
+zip_path       = "../GAA_PDK.zip"      # relative to this file; the GT2N PDK
+extract_to     = "_pdk"                # relative to this file
+flavor         = "w31_svt"
+corner         = "tt"
+vdd            = 0.7
+cell           = "nand2_x1"            # ONE cell type everywhere (academic simplification, agreed in the project chat)
+use_pdk_gds    = false                 # GDS export (layout.py): true = place the ORIGINAL PDK cell layout, read from
+                                       #   GAA_PDK/GT2N/gds/gt2_6t_std_cells_<flavor>.gds (gdstk), instead of the abstract
+                                       #   outline + gate + M1-pin rectangles; the tile layers (BPR, nTSV, KOZ, BSM, grid,
+                                       #   bumps) then move to the PDK layer numbers (layout.LAYERS_PDK*) so that nothing
+                                       #   clashes with the cell's layers. false = abstract cell and layer map (unchanged)
+# fall-back values used when the PDK is not found (all [PDK])
+row_height_um  = 0.144                 # LEF SITE gt2_6t height
+cpp_um         = 0.042                 # LEF SITE gt2_6t width (contacted poly pitch)
+cell_width_um  = 0.126                 # LEF SIZE of nand2_x1
+r_bpr_sheet    = 0.7778                # ITF BPR RPSQ (ohm/sq)
+bpr_width_um   = 0.032                 # tech LEF BPR WIDTH
+r_vbpr         = 32.0                  # ITF VBPR RPV (one via per cell and rail)
+bv0_rpv        = 25.1                  # ITF BV0 RPV
+bv0_area_um2   = 0.001792              # ITF BV0 AREA
+c_int_F        = 0.68e-15              # intrinsic Vdd-Vss cap of nand2_x1 (gt2n_pdk, k_cal-calibrated)
+r_esr_ohm      = 5740.0
+i_leak_A       = 3.7e-10
+q_rise_C       = 1.4e-15               # supply charge per output-rise event (Liberty internal energy + C_L*VDD)
+t_pulse_s      = 22e-12                # base width of the current pulse of one event
+
+[ntsv]
+# Slit nano-TSVs filled with barrier-free Mo (ALD), after Zhao et al., IEEE TED 71(12) 2024 ("Zhao 2024"; the model and the
+# source of every number are in bspdn_tiles/ntsv.py). A template is pitch x slit size. A template puts a slit on EVERY BPR
+# rail, one per "TSV column" every pitch_um along x, self-aligned on top of the rail with its LONG AXIS ALONG THE RAIL (x),
+# orthogonal to the BM1 straps (y). In a column the Vdd slits (on the Vdd rails) sit at x_c - s/2 and the Vss slits at
+# x_c + s/2 (stagger s, so that the opposite-net BM1 strap clears the slit). Cells between two TSV columns form a region.
+# The templates are pitches x slit_widths x slit_lengths (the RL action can pick any of them per tile).
+pitches_um       = [12.5, 25.0, 50.0]   # nominal; snapped to divisors of the tile measured in cell slots
+slit_widths_nm   = [40.0]               # Mo CD across the rail (y) at the BPR end. Zhao 2024: 40 nm (on a BPR CD < 36 nm)
+slit_lengths_nm  = [420.0, 840.0]       # Mo length along the rail (x) at the BPR end. Zhao 2024: 420 nm (tunable);
+                                        # 840 nm = [ASSUMPTION] the "large" size of the sweep (2 x the paper)
+depth_um         = 0.30                 # BPR floor -> BSM1 = thinned Si the slit crosses. Zhao 2024: ~300 nm below the BPR
+                                        # floor, Si thinned to the SiGe ESL (Sec. II, Fig. 8)
+slope_deg        = 88.0                 # etch slope (both directions). Zhao 2024: 87-89 deg, 88 in the calibrated model
+liner_nm         = 5.0                  # [ASSUMPTION] SiO2 in-via liner outside the Mo (Zhao 2024 names it, no thickness)
+barrier_nm       = 0.0                  # barrier-free Mo (Zhao 2024); set e.g. 2.5 for a TiN/W slit (counted non-conducting)
+fill_metal       = "Mo"
+rho_bulk         = 5.3e-8               # ohm*m, bulk Mo
+mfp_nm           = 11.2                 # Mo electron mean free path (size effect)
+size_coeff       = 3.6                  # rho = rho_bulk (1 + size_coeff * mfp / w): 11.6 uOhm cm at the 34 nm BPR, the
+                                        #   10-13 uOhm cm of Zhao 2024 Fig. 9b
+contact_ohm_um2  = 0.0141               # specific resistance of the backside landing (Mo / Ta / Cu BSM1), calibrated by
+                                        #   ntsv.calibrate_contact so that the 40 x 420 nm slit gives the measured 5.3 ohm
+                                        #   (Zhao 2024 Fig. 10a); the BPR side has no interface (dual damascene)
+koz              = "rect"               # "rect": keep-out rectangle = slit footprint grown by koz_margin_um (chosen in the project);
+                                        #   "none": the slit is etched below the BPR trench (nTSV-first, Zhao 2024): no cell lost
+koz_margin_um    = 0.05                 # [ASSUMPTION, chosen] for koz = "rect": slit footprint (incl. liner) grown by this margin on every
+                                        #   side (a rectangle); no cell rectangle may overlap it
+min_space_um     = 0.05                 # [ASSUMPTION] min slit-to-slit space and slit-to-other-net-BM1 space check
+overlay_min_nm   = 70.0                 # BSM1 overlay to cover: Zhao 2024 max overlay < 70 nm without HOCPE (Fig. 6a);
+                                        #   a template whose slit end overhangs a BM1 strap by less raises a warning
+c_liner          = true                 # compute the liner capacitance of the nTSV for reference (not in the grid)
+
+[bsm]
+# Backside metal straps that collect the nTSVs (BM1 in GT2N).
+direction        = "y"                  # "y": one strap per TSV column and net, along y (default)
+                                        # "x": one line under every rail, along x
+layer            = "BM1"
+width_um         = 0.224                # [ASSUMPTION] 4 x WMIN; ~1.9 ohm/um, close to the 2 ohm/um of the earlier notebooks
+sheet_ohm_sq     = 0.419                # [PDK] ITF BM1 RPSQ
+space_um         = 0.056                # [PDK] ITF BM1 SMIN
+via_to_grid_ohm  = 3.3                  # [ASSUMPTION] BV1+BV2+BV3 stack (6.08+6.08+0.95 ohm, ITF) x 4 in parallel
+
+[global_grid]
+# Template-independent backside grid that joins the tiles (BM4 along x, BRDL along y). Straps alternate Vdd / Vss.
+pitch_um         = 12.5                 # strap-to-strap pitch (same net: 2 x pitch). Snapped so that tile = 2*m*pitch
+x_layer          = "BM4"
+x_width_um       = 1.44                 # [ASSUMPTION] 4 x WMIN of BM4
+x_sheet_ohm_sq   = 0.23                 # [PDK] ITF BM4 RPSQ
+y_layer          = "BRDL"
+y_width_um       = 3.2                  # [ASSUMPTION] 2 x WMIN of BRDL
+y_sheet_ohm_sq   = 0.01                 # [PDK] ITF BRDL RPSQ
+via_xy_ohm       = 0.01                 # [ASSUMPTION] BV4 0.15 ohm (ITF) x 16 in parallel
+
+[package]
+bump_pitch_um    = 50.0                 # Vdd / Vss bumps on a checkerboard; snapped so that tile = 2*m*pitch
+r_bump           = 0.03                 # [ASSUMPTION] micro-bump + BRDL landing, per bump
+l_bump           = 20e-12               # [ASSUMPTION] per bump
+r_pkg            = 0.5e-3               # [ASSUMPTION] package plane + board, per net (shared by all bumps)
+l_pkg            = 20e-12               # [ASSUMPTION] per net
+c_pkg            = 0.0                  # [ASSUMPTION] on-package decap between the two package nodes (0 = none)
+r_c_pkg          = 1e-3
+
+[wires]
+# used only when parasitics.enable = false (the earlier hand estimates)
+c_bpr_pair_per_um = 0.042e-15           # Vdd-Vss BPR coupling per um of row
+c_bpr_dev_per_um  = 0.024e-15           # BPR to device layer, per rail and um
+
+[parasitics]
+# Paper-based capacitances (../bspdn_hier/parasitics.py; the source of each model is listed there).
+enable           = true
+cap_mode         = "all"                # which capacitances enter the circuit:
+                                        #  "all"      every C below + the cells' C_int
+                                        #  "external" only the non-cell C: BPR-BPR, BSM-BSM, grid, nTSV (MOS + Si)
+                                        #  "internal" only the cells' C_int (device C + gate-to-BPR coupling)
+                                        #  "none"     no capacitance at all (purely resistive die; package L stays)
+bpc              = "BPR"                # cell: gate-to-backside-power-connection coupling, Liu et al. TED 2025
+                                        # ("BPR" 14.1 %, "TSVM" 19.4 %, "BSC" 7.4 % of Cgs_para; "" = none)
+pdn              = "bspdn"              # cell: "fspdn" adds the front-side rail-to-pin coupling (Kim et al. TED 2022, 1.5 %)
+bpr_thickness_um = 0.090                # [PDK] ITF BPR THICKNESS; BPR-BPR coupling by Hwang et al. ch. 5 (conformal mapping)
+bpr_er           = 3.9                  # [PDK] ITF BPR_diel ER
+bsm_thickness_um = 0.112                # [PDK] ITF BM1 THICKNESS; BSM-BSM coupling (Hwang et al.)
+bsm_er           = 3.9                  # [PDK] ITF BM1_diel ER
+grid_x_thickness_um = 0.112             # [PDK] ITF BM4
+grid_x_er        = 2.5                  # [PDK] ITF BM4_diel
+grid_y_thickness_um = 0.5               # [PDK] ITF BRDL
+grid_y_er        = 2.5                  # [PDK] ITF BRDL_diel
+ntsv_env         = "si"                 # "si": nTSV through thinned p-Si -> MOS cap (Bandyopadhyay et al. 2011) + substrate
+                                        # C_si || R_si (Satheesh & Salman 2013); "oxide": via in oxide, two-wire C (the GT2N
+                                        # ITF puts BV0 in BM1_diel, ER 3.9); "none": no nTSV coupling
+si_na_cm3        = 1.0e16               # [ASSUMPTION] p-Si doping around the nTSVs (~1.4 ohm cm)
+fill_phi_m       = 4.6                  # [ASSUMPTION] work function of the Mo fill (eV), for the MOS capacitance
+
+[activity]
+clock_ghz        = 1.0
+alpha_nominal    = 0.08                 # [ASSUMPTION] output toggle probability per cycle that the power map refers to
+waveform         = "spread"             # "spread": events spread uniformly over the window; "aligned": all at once
+window           = [0.02, 0.6]          # fraction of the clock period over which the events of a cycle are spread
+load_fF          = 2.0                  # output load used for the Liberty energy / delay look-up
+
+[power_map]
+kind             = "synthetic"          # "synthetic" or "file" (npy array n x n in W per tile, or T x n x n)
+file             = ""
+background_W_mm2 = 0.35                 # [ASSUMPTION] synthetic map: uniform background
+seed             = 3
+# hotspots: centre (x, y) in units of the domain (0..1), sigma (domain units), peak (W/mm2 on top of the background)
+hotspots = [
+  { name = "FPU",  x = 0.27, y = 0.70, sigma = 0.09, peak = 1.7 },
+  { name = "ALU0", x = 0.70, y = 0.72, sigma = 0.07, peak = 1.3 },
+  { name = "ALU1", x = 0.62, y = 0.28, sigma = 0.06, peak = 1.1 },
+  { name = "L1",   x = 0.20, y = 0.22, sigma = 0.12, peak = 0.35 },
+]
+# dynamic scenario: hot tiles step from idle_fraction to full power at t_step (excites the package resonance)
+idle_fraction    = 0.2
+t_step_ns        = 5.0
+hot_threshold    = 0.6                  # tiles above this fraction of the max power take part in the step
+
+[constraints]
+ir_budget_static_mV  = 25.0             # [ASSUMPTION] worst static drop allowed in any tile (3.6 % of VDD)
+ir_budget_dynamic_mV = 60.0             # [ASSUMPTION] worst dynamic drop (static + package droop + ripple), 8.6 % of VDD
+max_utilization      = 0.88             # required cells / cell sites after KOZ must stay below this
+
+[cost]
+w_tsv            = 1.0                  # cost per nTSV
+w_tsv_size       = 1.0                  # extra cost multiplier per nTSV: (A / A_min)^w_tsv_size, A = slit Mo cross-section (bigger = costlier)
+w_koz_um2        = 0.0                  # cost per um2 of KOZ-blocked placement area (0: area enters via the fit constraint)
+penalty_drop     = 1.0e5                # per tile, per (excess drop / budget)
+penalty_fit      = 1.0e5                # per tile, per (excess utilization / max)
+
+[sim]
+dt_ps            = 10.0
+t_stop_ns        = 30.0
+monitor_row_stride   = 4                # monitor every k-th row of cells in the reduced tile model
+monitors_per_region  = 5                # monitored cells per region (ends, quarter points, middle)
+dynamic_top_k        = 16               # dynamic metrics use the k statically-worst monitors of each tile
+
+[validation]
+scale            = 0.1                  # validation tiles are the real config with lengths scaled by this factor
+domain_tiles     = 2                    # flat-vs-reduced domain check on k x k scaled tiles

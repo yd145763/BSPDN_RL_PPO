@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="126pt" height="165.6pt" viewBox="0 0 126 165.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-26T14:58:05.579131</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 165.6 
+L 126 165.6 
+L 126 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 38.441094 144.205898 
+L 124.56 144.205898 
+L 124.56 1.44 
+L 38.441094 1.44 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 38.441094 66.33359 
+L 124.56 66.33359 
+L 124.56 53.354872 
+L 38.441094 53.354872 
+z
+" clip-path="url(#pb2efd54e3e)" style="fill: #c62828; opacity: 0.1"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 67.839398 144.205898 
+L 67.839398 1.44 
+" clip-path="url(#pb2efd54e3e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m2c22232cc4" d="M 0 0 
+L 0 -3 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2c22232cc4" x="67.839398" y="144.205898" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: middle" x="67.839398" y="152.030117" transform="rotate(-0 67.839398 152.030117)">30</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 99.824369 144.205898 
+L 99.824369 1.44 
+" clip-path="url(#pb2efd54e3e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m2c22232cc4" x="99.824369" y="144.205898" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: middle" x="99.824369" y="152.030117" transform="rotate(-0 99.824369 152.030117)">36</text>
+     </g>
+    </g>
+    <g id="text_3">
+     <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: middle" x="81.500547" y="162.265957" transform="rotate(-0 81.500547 162.265957)">T (°C)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5"/>
+     <g id="text_4">
+      <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end" x="36.441094" y="140.264635" transform="rotate(-0 36.441094 140.264635)">Substrate</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6"/>
+     <g id="text_5">
+      <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end" x="36.441094" y="127.285917" transform="rotate(-0 36.441094 127.285917)">C4</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7"/>
+     <g id="text_6">
+      <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end" x="36.441094" y="114.307199" transform="rotate(-0 36.441094 114.307199)">Interposer</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8"/>
+     <g id="text_7">
+      <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end" x="36.441094" y="101.328481" transform="rotate(-0 36.441094 101.328481)">µbump</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_9"/>
+     <g id="text_8">
+      <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end" x="36.441094" y="88.349763" transform="rotate(-0 36.441094 88.349763)">BSM</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_10"/>
+     <g id="text_9">
+      <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end" x="36.441094" y="75.371045" transform="rotate(-0 36.441094 75.371045)">nTSV</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_11"/>
+     <g id="text_10">
+      <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end; fill: #c62828" x="36.441094" y="62.392327" transform="rotate(-0 36.441094 62.392327)">FEOL</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_12"/>
+     <g id="text_11">
+      <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end" x="36.441094" y="49.413609" transform="rotate(-0 36.441094 49.413609)">BEOL</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_13"/>
+     <g id="text_12">
+      <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end" x="36.441094" y="36.434891" transform="rotate(-0 36.441094 36.434891)">Memory</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_14"/>
+     <g id="text_13">
+      <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end" x="36.441094" y="23.456173" transform="rotate(-0 36.441094 23.456173)">TIM (7.8 K)</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_15"/>
+     <g id="text_14">
+      <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: end" x="36.441094" y="10.477455" transform="rotate(-0 36.441094 10.477455)">Heat sink</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_16">
+    <path d="M 96.238421 144.205898 
+L 100.333765 131.22718 
+L 100.333765 131.22718 
+L 100.714609 118.248462 
+L 100.714609 118.248462 
+L 110.861036 105.269744 
+L 110.861036 105.269744 
+L 113.396521 92.291026 
+L 113.396521 92.291026 
+L 120.63251 79.312308 
+L 120.63251 79.312308 
+L 120.645504 66.33359 
+L 120.645504 66.33359 
+L 120.559456 53.354872 
+L 120.559456 53.354872 
+L 106.914906 40.376154 
+L 106.914906 40.376154 
+L 89.568705 27.397436 
+L 89.568705 27.397436 
+L 48.084498 14.418718 
+L 48.084498 14.418718 
+L 42.355589 1.44 
+" clip-path="url(#pb2efd54e3e)" style="fill: none; stroke: #f47230; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 38.441094 144.205898 
+L 38.441094 1.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 38.441094 144.205898 
+L 124.56 144.205898 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb2efd54e3e">
+   <rect x="38.441094" y="1.44" width="86.118906" height="142.765898"/>
+  </clipPath>
+ </defs>
+</svg>

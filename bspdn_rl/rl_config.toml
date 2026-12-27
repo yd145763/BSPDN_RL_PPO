@@ -1,0 +1,66 @@
+# =====================================================================================================================
+# bspdn_rl: every setting of the RL (design knobs, budgets, push-pull weights, training).  Change here, re-run.
+# Costs are in "tile units": 1.0 = one tile with the cheapest design option (sparsest pitch, short slit,
+# standard keep-out, normal BSM).  Penalties are per tile and per fraction over the budget.
+# =====================================================================================================================
+
+[knobs]
+# The design options of every tile = all combinations of these lists (3 x 2 x 2 x 2 = 24).  No decap in v1.
+pitches_um      = [6.3, 12.5, 25.0]       # nTSV column pitch (snapped to 6.3 / 12.6 / 25.2 um on the placement grid)
+slit_lengths_nm = [420.0, 840.0]          # Mo slit length along the rail (Zhao 2024 size and 2x)
+keepout         = ["rect", "none"]        # "rect" = standard 50 nm keep-out; "none" = slit-first process, no cells lost
+bsm_width_um    = [0.224, 0.448]          # backside metal (BM1) strap width: normal / wide
+
+[budgets]
+ir_budget_mV     = 25.0      # soft IR budget, static worst drop per tile at the operating temperature (internal tile budget)
+ir_limit_pct     = 15.0      # hard M1.2 limit, % of VDD (0.7 V -> 105 mV)
+dT_limit_K       = 15.0      # M1.2 hotspot rise above the 25 C ambient (tile-mean FEOL temperature)
+max_util         = 0.88      # required cells / cell sites left after keep-out
+
+[cost]
+# PULL side (what each knob costs).  Every weight is a setting: other weights give another best design.
+w_ntsv        = 1.0     # per tile, x (nTSV count / count at 25.2 um pitch) x slit-size weight (840 nm slit = 2.03x)
+w_cells_lost  = 20.0    # per tile, x fraction of cell sites lost to keep-out (8 % lost -> 1.6)
+w_slit_first  = 1.5     # per tile using the slit-first process (no keep-out): extra process steps, yield risk
+w_bsm_wide    = 0.5     # per tile using the wide BSM strap: backside routing area and signal coupling
+# PUSH side (penalties when a budget is broken)
+p_ir          = 30.0    # per tile, x (drop / ir_budget - 1) when above the soft budget
+p_ir_limit    = 300.0   # per tile, x (drop / limit - 1) above the hard 15 % VDD limit
+p_dT          = 30.0    # per tile, x (dT / dT_limit - 1)
+p_util        = 300.0   # per tile, x (util / max_util - 1), only when no option fits
+
+[physics]
+beta_per_K      = 0.0039   # R(T) = R0 (1 + beta (T - 25 C)), every metal (Todri-Sanial & Tan Eq. 8.8)
+leakage_feedback = true    # leakage(T) raises the tile power (Lim 2013), lagged one step inside the RL
+
+[advisor]
+# The step after the PPO design (thermal_advisor.py, advise.py): if the die is hotter than the target, scale the power of
+# each tile so the hottest tile meets it, then let PPO redesign the BSPDN for the new map and re-check IR and dT.
+dT_target_K     = 15.0          # peak tile rise over the 25 C ambient (the M1.2 limit, = budgets.dT_limit_K)
+method          = "rebalance"   # "rebalance" (LP, most work kept, cool tiles may go up), "throttle" (LP, cuts only),
+                                # "gradual" (cut the tiles that heat the hot spot most, 2 % per step), "uniform"
+max_up          = 0.3           # a tile may take at most +30 % work (and never more than max_util of its cell sites)
+redesign        = true          # PPO designs the BSPDN again for the new map
+rounds          = 3             # re-advise if the redesign moves dT over the target (leakage of the new design)
+
+[maps]
+# Training power maps: random hotspots on a background, scaled so the peak tile has a random density in this range.
+peak_W_cm2      = [100.0, 200.0]     # 200 = M1.2 target
+background_frac = [0.10, 0.35]       # background density / peak density
+n_hotspots      = [1, 5]
+sigma_frac      = [0.04, 0.14]       # hotspot sigma, fraction of the die
+p_project_map   = 0.15               # share of episodes on the project's own map (bspdn_tiles/config.toml)
+
+[train]
+package       = "lidded"    # lidded or lidless (board h10); train one policy per package
+steps_per_ep  = 3           # refinement steps per episode (each = one IR solve of the whole die)
+episodes_per_update = 16
+updates       = 200
+workers       = 2           # each worker holds the 24 tile models, about 2.2 GB
+lr            = 3e-3
+gamma         = 0.9
+clip          = 0.2
+epochs        = 4
+entropy       = 0.01
+seed          = 0
+cache_library = false       # true: keep the 24 characterised options in out/lib_*.pkl (1.2 GB) for a 1 s start instead of 45 s

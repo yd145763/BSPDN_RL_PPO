@@ -1,0 +1,32 @@
+{
+ "together/all": {
+  "static_worst_mV": 22.999800544298733,
+  "dynamic_worst_mV": 59.411956938390965,
+  "swing_worst_mV": 73.09085641622659
+ },
+ "half_inphase/all": {
+  "static_worst_mV": 22.999800544298733,
+  "dynamic_worst_mV": 106.33473927087378,
+  "swing_worst_mV": 132.88177859190532
+ },
+ "tile_checker_alt/all": {
+  "static_worst_mV": 22.999800544298733,
+  "dynamic_worst_mV": 94.16932147635949,
+  "swing_worst_mV": 106.45369343293909
+ },
+ "together/internal": {
+  "static_worst_mV": 22.999800544298733,
+  "dynamic_worst_mV": 59.582982703521026,
+  "swing_worst_mV": 73.49159223989
+ },
+ "half_inphase/internal": {
+  "static_worst_mV": 22.999800544298733,
+  "dynamic_worst_mV": 106.83118116282454,
+  "swing_worst_mV": 134.1422746328155
+ },
+ "tile_checker_alt/internal": {
+  "static_worst_mV": 22.999800544298733,
+  "dynamic_worst_mV": 94.34264240298285,
+  "swing_worst_mV": 106.86217690457667
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "greedy repair (dynamic)/all": {
+  "c_tile_pF": 379.28924242854737,
+  "worst_static_mV": 22.999800544298733,
+  "mean_static_mV": 13.526179749640313,
+  "worst_dynamic_mV": 59.411956938390745,
+  "worst_swing_mV": 73.09085641622626
+ },
+ "all P12.60_r100/all": {
+  "c_tile_pF": 358.84377273524734,
+  "worst_static_mV": 22.738002365135234,
+  "mean_static_mV": 6.3964987976908345,
+  "worst_dynamic_mV": 55.27799960313984,
+  "worst_swing_mV": 73.5584037341891
+ },
+ "greedy repair (dynamic)/external": {
+  "c_tile_pF": 3.7783538761738953,
+  "worst_static_mV": 22.999800544298733,
+  "mean_static_mV": 13.526179749640313,
+  "worst_dynamic_mV": 701.1210806455405,
+  "worst_swing_mV": 1081.8593582066885
+ },
+ "all P12.60_r100/external": {
+  "c_tile_pF": 4.33374967913259,
+  "worst_static_mV": 22.738002365135234,
+  "mean_static_mV": 6.3964987976908345,
+  "worst_dynamic_mV": 830.0142943997022,
+  "worst_swing_mV": 1468.4360505601817
+ },
+ "greedy repair (dynamic)/internal": {
+  "c_tile_pF": 375.5108885523735,
+  "worst_static_mV": 22.999800544298733,
+  "mean_static_mV": 13.526179749640313,
+  "worst_dynamic_mV": 59.58298270352114,
+  "worst_swing_mV": 73.49159223988988
+ },
+ "all P12.60_r100/internal": {
+  "c_tile_pF": 354.51002305611456,
+  "worst_static_mV": 22.738002365135234,
+  "mean_static_mV": 6.3964987976908345,
+  "worst_dynamic_mV": 55.7730488312026,
+  "worst_swing_mV": 74.41789559950396
+ },
+ "greedy repair (dynamic)/none": {
+  "c_tile_pF": 0.0,
+  "worst_static_mV": 22.999800544298733,
+  "mean_static_mV": 13.526179749640313,
+  "worst_dynamic_mV": 2301.2625461783587,
+  "worst_swing_mV": 4562.968995261766
+ },
+ "all P12.60_r100/none": {
+  "c_tile_pF": 0.0,
+  "worst_static_mV": 22.738002365135234,
+  "mean_static_mV": 6.3964987976908345,
+  "worst_dynamic_mV": 2300.807501048701,
+  "worst_swing_mV": 4562.517792029326
+ }
+}

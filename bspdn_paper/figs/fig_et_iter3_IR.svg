@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="93.6pt" height="93.6pt" viewBox="0 0 93.6 93.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-26T14:58:09.325095</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 93.6 
+L 93.6 93.6 
+L 93.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 5.852109 92.16 
+L 87.747891 92.16 
+L 87.747891 10.264219 
+L 5.852109 10.264219 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pfd37faa297)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAOQAAADjCAYAAACVUrg1AAAElElEQVR4nO3cz4qWdRjG8ftxXhwEFXUsdDEtWkitJQiK6M+mXUdQRxB0BJ1AELToMNpHEEEtokhEqagECTQqCZEYs3R0npYdwYXXxOdzABcvD3zfe/db9t95Y52Q5aVXU9NR6xefZYZPncrszsxsNrntlK2tx/0L6hx53D8A+I8goYggoYggoYggoYggoYggoYggoYggoYggoYggoYggoYggoYggoYggoYggoYggoYggoYggoYggoYggoYggocjy8KMPYs9Azu+/xKajzu9GZtdLX0V2Z2bm3r3Y9PLa65Hd9co3kd2ZOZzPYo4LCVUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUUECUU283A/Nr7evx/bnjX3WN6y/yAznPweSb/djMwuF5+P7M7MrFcvxbaTXEgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgoIkgospnjJ2Pjy5PnY9uzHuS2U99kezuzOzPL+dy3Xr//LjP804+Z3ZmZs2dz20EuJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBQRJBTZrF9+HhtfXng5tj37D2LT66cfZ4ZPn87szsx6505se04evmcxDysXEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEooIEops5kiwyT9uxabXb6/Etmd3N7N740Zmd2bmzJnc9t5eZvfu3czuzMzOTm57ays27UJCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCEUFCkc3y4iu59b0/Y9Nvv/9JbPvD996K7C4Xn4vszszMmSdy23//ldldgvfg+InY9Hr569i2CwlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFBAlFNtH15DN/SY8eZXYP1szuzMz9f3Lbt37N7B4cZHZnZp56Orcd/N2HtBj4fxIkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFBEkFFn2330z9jbhcuHZ1PSsVy/HtufcuczuzZuZ3ZmZEydi08uFZzLDwWcx1+vXYttz7Fhs2oWEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIoKEIps5ejQ2vl77IbYddft2ZndnJ7M7M3Mk99+6/nw9th2zvZ3bPjiITbuQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUESQUORfp7htpJ4eCW4AAAAASUVORK5CYII=" id="imaged0cc9f2678" transform="scale(1 -1) translate(0 -81.72)" x="5.76" y="-10.44" width="82.08" height="81.72"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_3">
+    <path d="M 5.852109 92.16 
+L 5.852109 10.264219 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 87.747891 92.16 
+L 87.747891 10.264219 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 5.852109 92.16 
+L 87.747891 92.16 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 5.852109 10.264219 
+L 87.747891 10.264219 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: middle" x="46.8" y="7.264219" transform="rotate(-0 46.8 7.264219)">Iteration 3: max 46.4 mV</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfd37faa297">
+   <rect x="5.852109" y="10.264219" width="81.895781" height="81.895781"/>
+  </clipPath>
+ </defs>
+</svg>

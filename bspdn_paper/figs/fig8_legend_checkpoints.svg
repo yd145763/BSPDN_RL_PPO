@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="208.385pt" height="26.695625pt" viewBox="0 0 208.385 26.695625" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-26T14:58:11.786905</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 26.695625 
+L 208.385 26.695625 
+L 208.385 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="legend_1">
+   <g id="text_1">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: start" x="84.851875" y="10.464219" transform="rotate(-0 84.851875 10.464219)">policy after</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 4.64 17.572031 
+L 10.24 17.572031 
+L 15.84 17.572031 
+" style="fill: none; stroke: #a6cee4; stroke-width: 1.35; stroke-linecap: square"/>
+    <defs>
+     <path id="m1bf009e242" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #ffffff; stroke-width: 0.5"/>
+    </defs>
+    <g>
+     <use xlink:href="#m1bf009e242" x="10.24" y="17.572031" style="fill: #a6cee4; stroke: #ffffff; stroke-width: 0.5"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: start" x="19.04" y="20.372031" transform="rotate(-0 19.04 20.372031)">0 ep.</text>
+   </g>
+   <g id="line2d_2">
+    <path d="M 43.23125 17.572031 
+L 48.83125 17.572031 
+L 54.43125 17.572031 
+" style="fill: none; stroke: #4a98c9; stroke-width: 1.35; stroke-linecap: square"/>
+    <defs>
+     <path id="m70e24179ea" d="M -2 2 
+L 2 2 
+L 2 -2 
+L -2 -2 
+z
+" style="stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#m70e24179ea" x="48.83125" y="17.572031" style="fill: #4a98c9; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: start" x="57.63125" y="20.372031" transform="rotate(-0 57.63125 20.372031)">48 ep.</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 86.27125 17.572031 
+L 91.87125 17.572031 
+L 97.47125 17.572031 
+" style="fill: none; stroke: #0d57a1; stroke-width: 1.35; stroke-linecap: square"/>
+    <defs>
+     <path id="m6b1b5e8129" d="M 0 -2 
+L -2 2 
+L 2 2 
+z
+" style="stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#m6b1b5e8129" x="91.87125" y="17.572031" style="fill: #0d57a1; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: start" x="100.67125" y="20.372031" transform="rotate(-0 100.67125 20.372031)">400 ep.</text>
+   </g>
+   <g id="line2d_4">
+    <path d="M 133.76 17.572031 
+L 139.36 17.572031 
+L 144.96 17.572031 
+" style="fill: none; stroke: #f47230; stroke-width: 1.35; stroke-linecap: square"/>
+    <defs>
+     <path id="m9e8500e9ba" d="M -0 2.828427 
+L 2.828427 0 
+L 0 -2.828427 
+L -2.828427 -0 
+z
+" style="stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#m9e8500e9ba" x="139.36" y="17.572031" style="fill: #f47230; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans'; text-anchor: start" x="148.16" y="20.372031" transform="rotate(-0 148.16 20.372031)">3,200 ep. (final)</text>
+   </g>
+  </g>
+ </g>
+</svg>

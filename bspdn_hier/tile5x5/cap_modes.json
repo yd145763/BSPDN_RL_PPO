@@ -1,0 +1,66 @@
+{
+ "uniform/all": {
+  "capacitors": 420,
+  "static_worst_mV": 0.6336407954021794,
+  "static_mean_mV": 0.42375311368161045,
+  "dynamic_worst_mV": 42.92185644999991,
+  "swing_worst_mV": 42.92055420999996,
+  "swing_mean_mV": 23.701668959600006
+ },
+ "uniform/external": {
+  "capacitors": 295,
+  "static_worst_mV": 0.6336395536149508,
+  "static_mean_mV": 0.42375235769538205,
+  "dynamic_worst_mV": 44.493345249999926,
+  "swing_worst_mV": 44.492266979999975,
+  "swing_mean_mV": 24.54617117128
+ },
+ "uniform/internal": {
+  "capacitors": 125,
+  "static_worst_mV": 0.6336398305702984,
+  "static_mean_mV": 0.42375246561397706,
+  "dynamic_worst_mV": 42.97079945999993,
+  "swing_worst_mV": 42.969497209999986,
+  "swing_mean_mV": 23.712257407200003
+ },
+ "uniform/none": {
+  "capacitors": 0,
+  "static_worst_mV": 0.6336383616345476,
+  "static_mean_mV": 0.42375155921183527,
+  "dynamic_worst_mV": 44.54047349000001,
+  "swing_worst_mV": 44.53917155000009,
+  "swing_mean_mV": 24.55439499904001
+ },
+ "hotspot/all": {
+  "capacitors": 420,
+  "static_worst_mV": 0.45504953742703247,
+  "static_mean_mV": 0.17689076628926428,
+  "dynamic_worst_mV": 31.34063940999998,
+  "swing_worst_mV": 31.339337170000036,
+  "swing_mean_mV": 6.21154506328001
+ },
+ "hotspot/external": {
+  "capacitors": 295,
+  "static_worst_mV": 0.4550500585666084,
+  "static_mean_mV": 0.17689116070429023,
+  "dynamic_worst_mV": 32.07920615999993,
+  "swing_worst_mV": 32.078127889999976,
+  "swing_mean_mV": 6.423361299200002
+ },
+ "hotspot/internal": {
+  "capacitors": 125,
+  "static_worst_mV": 0.4550488569649014,
+  "static_mean_mV": 0.17689042652435655,
+  "dynamic_worst_mV": 31.34943353999997,
+  "swing_worst_mV": 31.348131290000026,
+  "swing_mean_mV": 6.2155374715200065
+ },
+ "hotspot/none": {
+  "capacitors": 0,
+  "static_worst_mV": 0.455049233471172,
+  "static_mean_mV": 0.176890734284882,
+  "dynamic_worst_mV": 32.08625093999995,
+  "swing_worst_mV": 32.08494900000003,
+  "swing_mean_mV": 6.427024706800004
+ }
+}

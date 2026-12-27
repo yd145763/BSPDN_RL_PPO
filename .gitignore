@@ -1,0 +1,13 @@
+# GT2N PDK: not redistributed
+GAA_PDK.zip
+**/_pdk/
+# caches rebuilt from the PDK on first run (the tile library is ~0.5 GB)
+**/*.pkl
+bspdn_rl/out/
+bspdn_demo/out/
+bspdn_paper/out/old_*/
+bspdn_paper/out/policy_chk1*
+**/__pycache__/
+.ipynb_checkpoints/
+bspdn_tiles/out/gds_pdkcell/
+bspdn_demo/out/*.gds
